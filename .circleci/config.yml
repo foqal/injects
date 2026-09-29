@@ -1,12 +1,12 @@
-# Javascript Node CircleCI 2.0 configuration file
+# Javascript Node CircleCI configuration file
 #
-# Check https://circleci.com/docs/2.0/language-javascript/ for more details
+# Check https://circleci.com/docs/language-javascript/ for more details
 #
 defaults: &defaults
     working_directory: ~/repo
     docker:
         - image: circleci/node:11.14
-version: 2
+version: 2.1
 jobs:
     build:
         <<: *defaults
@@ -52,7 +52,6 @@ jobs:
 
 
 workflows:
-    version: 2
     build-and-deploy:
         jobs:
             - build:
