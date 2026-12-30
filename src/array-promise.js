@@ -1,4 +1,3 @@
-"use strict";
 
 /**
  * Process each item in the list and assumes that the given handler is a promise.

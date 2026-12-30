@@ -1,5 +1,3 @@
-"use strict";
-
-exports.IDENTITY = item => item;
-exports.IDENTITY_TRUE = () => true;
-exports.IDENTITY_NOT_NULL = item => item != null && item != undefined;
+export const IDENTITY = item => item;
+export const IDENTITY_TRUE = () => true;
+export const IDENTITY_NOT_NULL = item => item != null && item != undefined;

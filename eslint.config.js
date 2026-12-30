@@ -1,13 +1,13 @@
-const js = require("@eslint/js");
+import js from "@eslint/js";
 
-module.exports = [
+export default [
     js.configs.recommended,
     {
         languageOptions: {
-            sourceType: "commonjs",
             globals: {
-                __dirname: "readonly",
+                exports: "writable",
                 global: "readonly",
+                require: "readonly",
                 window: "readonly"
             }
         },
@@ -18,12 +18,6 @@ module.exports = [
             "no-unused-vars": "warn",
             "no-alert": "warn",
             "prefer-const": "warn"
-        }
-    },
-    {
-        files: ["test/**/*.js"],
-        languageOptions: {
-            sourceType: "module"
         }
     }
 ];

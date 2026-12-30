@@ -1,4 +1,3 @@
-"use strict";
 
 Date.SECOND = 1000;
 Date.MINUTE = 60 * Date.SECOND;

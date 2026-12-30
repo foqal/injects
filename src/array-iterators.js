@@ -1,6 +1,4 @@
-"use strict";
-
-const {IDENTITY, IDENTITY_NOT_NULL} = require('./identity');
+import {IDENTITY, IDENTITY_NOT_NULL} from './identity.js';
 
 //Default sort order directions
 const SORT_DIRECTION = {
@@ -10,7 +8,7 @@ const SORT_DIRECTION = {
     //Gets multiplied by the difference when sorting to sort in descending order
     DESCENDING: -1
 };
-exports.SortDirection = SORT_DIRECTION;
+export const SortDirection = SORT_DIRECTION;
 
 
 // Given a value, will return a function. This function, when passed an object, will extract the value.

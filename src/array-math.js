@@ -1,6 +1,4 @@
-"use strict";
-
-const {IDENTITY} = require('./identity');
+import {IDENTITY} from './identity.js';
 
 Array.prototype.max = function (comparer, extractor) {
     if (!comparer) {

@@ -1,4 +1,3 @@
-"use strict";
 
 /**
  * Takes a list and creates sub-lists where the max size is no greater than splitSize.
