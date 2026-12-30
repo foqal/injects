@@ -1,4 +1,4 @@
-import {IDENTITY, IDENTITY_NOT_NULL} from './identity.js';
+import {IDENTITY, IDENTITY_NOT_NULL} from './identity';
 
 //Default sort order directions
 const SORT_DIRECTION = {

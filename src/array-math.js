@@ -1,4 +1,4 @@
-import {IDENTITY} from './identity.js';
+import {IDENTITY} from './identity';
 
 Array.prototype.max = function (comparer, extractor) {
     if (!comparer) {
