@@ -9,7 +9,7 @@ on:
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 permissions:
-  contents: write
+  contents: read
   packages: write
   id-token: write
 
@@ -28,16 +28,30 @@ jobs:
 
       - run: npm ci
 
-      - name: Set the next patch version
+      - name: Create the next patch version
         if: github.event_name == 'push'
         run: |
-          npm version "$(npm view native-injects version)" --no-git-tag-version --allow-same-version
-          npm version patch --no-git-tag-version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm version patch -m "chore(release): %s [skip ci]"
 
       - run: npm run build
 
       - run: npm pack --dry-run
         working-directory: build/native-injects
+
+      - uses: actions/create-github-app-token@v3
+        if: github.event_name == 'push'
+        id: release-token
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Push the version and tag
+        if: github.event_name == 'push'
+        run: git push --follow-tags "https://x-access-token:$RELEASE_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:master
+        env:
+          RELEASE_TOKEN: ${{ steps.release-token.outputs.token }}
 
       - name: Publish to npm
         if: github.event_name == 'push'
@@ -57,9 +71,3 @@ jobs:
         working-directory: build/native-injects
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Tag the release
-        if: github.event_name == 'push'
-        run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$(npm pkg get version | tr -d '"')" -f "sha=$GITHUB_SHA"
-        env:
-          GH_TOKEN: ${{ github.token }}
