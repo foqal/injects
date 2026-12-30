@@ -3,19 +3,42 @@ name: Build and publish
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
-permissions:
-  contents: read
-  packages: write
-  id-token: write
-
 jobs:
   build:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.15'
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm pack --dry-run
+        working-directory: build/native-injects
+
+  release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,7 +52,6 @@ jobs:
       - run: npm ci
 
       - name: Create the next patch version
-        if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,32 +63,27 @@ jobs:
         working-directory: build/native-injects
 
       - uses: actions/create-github-app-token@v3
-        if: github.event_name == 'push'
         id: release-token
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       - name: Push the version and tag
-        if: github.event_name == 'push'
-        run: git push --follow-tags "https://x-access-token:$RELEASE_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:master
+        run: git push --follow-tags "https://x-access-token:$RELEASE_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
         env:
           RELEASE_TOKEN: ${{ steps.release-token.outputs.token }}
 
       - name: Publish to npm
-        if: github.event_name == 'push'
         run: npm publish
         working-directory: build/native-injects
 
       - uses: actions/setup-node@v7
-        if: github.event_name == 'push'
         with:
           node-version: '26.15'
           registry-url: https://npm.pkg.github.com
           scope: '@foqal'
 
       - name: Publish to GitHub Packages
-        if: github.event_name == 'push'
         run: npm pkg set name=@foqal/native-injects && npm publish
         working-directory: build/native-injects
         env:
