@@ -1,4 +1,6 @@
-import {VERSION} from "./version";
+"use strict";
+
+const {VERSION} = require("./version");
 
 const VERSION_REG = /(?<major>[0-9]+)(\.(?<minor>[0-9]+))?(\.(?<patch>[0-9]+))?(-(?<preRelease>([a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*)))?(\+(?<build>.*))?/;
 

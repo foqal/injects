@@ -1,4 +1,6 @@
-import {IDENTITY_TRUE} from './identity';
+"use strict";
+
+const {IDENTITY_TRUE} = require('./identity');
 
 
 if (!Object.prototype.hasOwnProperty.call(Array.prototype, "isEmpty")) {

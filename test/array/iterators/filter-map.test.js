@@ -1,6 +1,6 @@
+import {describe, it} from "vitest";
 import assert from 'assert';
 import '../../../src';
-import {TestObject} from "./test-object";
 
 describe('filterMap', () => {
 

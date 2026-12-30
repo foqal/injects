@@ -1,9 +1,12 @@
 {
     "compilerOptions": {
-        "target": "es2018",
-        "module": "commonjs",
-        "declaration": true,
-        "outDir": "build/native-injects/src"
+        "target": "es2024",
+        "lib": ["es2024"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "strict": true,
+        "noEmit": true,
+        "types": []
     },
     "include": [
         "src/**/*"

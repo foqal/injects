@@ -1,3 +1,4 @@
+"use strict";
 
 const IS_WHITESPACE_REGEX = /[ \n]/;
 
