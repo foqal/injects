@@ -1,7 +1,7 @@
 # Injects
 Adds a bunch of tools to help with array and string operations.
 
-![CircleCI](https://img.shields.io/circleci/project/github/foqal/injects.svg)
+![Build](https://github.com/foqal/injects/actions/workflows/build-and-publish.yml/badge.svg)
 
 # Install
 ```npm
