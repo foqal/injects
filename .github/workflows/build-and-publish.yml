@@ -4,12 +4,12 @@ on:
   push:
     branches:
       - master
-    tags:
-      - 'v*'
   pull_request:
 
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
 permissions:
-  contents: read
+  contents: write
   packages: write
   id-token: write
 
@@ -28,26 +28,38 @@ jobs:
 
       - run: npm ci
 
+      - name: Set the next patch version
+        if: github.event_name == 'push'
+        run: |
+          npm version "$(npm view native-injects version)" --no-git-tag-version --allow-same-version
+          npm version patch --no-git-tag-version
+
       - run: npm run build
 
       - run: npm pack --dry-run
         working-directory: build/native-injects
 
       - name: Publish to npm
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push'
         run: npm publish
         working-directory: build/native-injects
 
       - uses: actions/setup-node@v7
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push'
         with:
           node-version: '26.15'
           registry-url: https://npm.pkg.github.com
           scope: '@foqal'
 
       - name: Publish to GitHub Packages
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push'
         run: npm pkg set name=@foqal/native-injects && npm publish
         working-directory: build/native-injects
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag the release
+        if: github.event_name == 'push'
+        run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/v$(npm pkg get version | tr -d '"')" -f "sha=$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
